@@ -87,6 +87,12 @@
   .row .cp:hover { background:#2a211a; color:#f2ecdf; }
   .row .lk { display:none; grid-column:1/-1; width:100%; border:1px dashed rgba(60,45,30,.4); background:rgba(255,255,255,.4); font:12px/1.4 'Inter',sans-serif; padding:6px 8px; color:#2a211a; }
   .row.showlink .lk { display:block; }
+  .sec { font-family:'Nothing You Could Do',cursive; font-size:21px; color:#7a6850; padding:16px 0 2px; list-style:none; }
+  .row.idea .go { grid-template-columns:34px 1fr; row-gap:3px; } .row.idea .c { grid-column:2; }
+  .bd-page { overflow-y:auto !important; }
+  .bd-page .idx { max-height:none !important; overflow:visible !important; }
+  .row.idea { opacity:.78; } .row.idea .n { font-size:clamp(16px,1.8vw,20px); font-style:italic; }
+  .row.idea .soon-tag { font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#9a8660; border:1px dashed rgba(60,45,30,.35); border-radius:99px; padding:3px 10px; }
   .hnote { font-family:'Nothing You Could Do',cursive; font-size:18px; color:#7a6850; margin:18px 0 0; }
   .soon { padding-top:10px; } .soon .big { font-size:42px; color:#6b5a44; transform:rotate(-3deg); margin:6px 0 6px; } .soon p { max-width:34ch; line-height:1.7; font-size:14px; color:#6b5a44; }
   .ruled { margin-top:26px; } .ruled i { display:block; height:34px; border-bottom:1px solid rgba(60,45,30,.16); }
@@ -192,17 +198,17 @@
         <div class="bd-kick">Binder 01</div>
         <h2>Travel</h2>
         <div class="hand sub">hotel &amp; destination pitches</div>
-        <ol class="idx">
+        <ol class="idx"><li class="sec">New York</li>
           <li class="row" data-page="pitch-ritz-carlton-nomad-nyc">
             <a class="go" href="pitch-nomad.html"><b>01</b><span class="n">Ritz-Carlton NoMad</span><span class="c">New York City</span></a>
             <button class="cp" type="button">copy link</button>
             <input class="lk" readonly aria-label="Direct link">
-          </li>
+          </li><li class="row idea"><span class="go"><b>&middot;</b><span class="n">The New York EDITION</span><span class="c">Madison Square Park · Family Suite with play tent</span></span><span class="soon-tag">on the list</span></li><li class="row idea"><span class="go"><b>&middot;</b><span class="n">The Ritz-Carlton New York, Central Park</span><span class="c">Central Park South · sister property</span></span><span class="soon-tag">on the list</span></li><li class="row idea"><span class="go"><b>&middot;</b><span class="n">JW Marriott Essex House</span><span class="c">Central Park South · Art Deco · pets welcome</span></span><span class="soon-tag">on the list</span></li><li class="row idea"><span class="go"><b>&middot;</b><span class="n">The Plaza</span><span class="c">Fifth Avenue · Eloise · pet program</span></span><span class="soon-tag">on the list</span></li><li class="row idea"><span class="go"><b>&middot;</b><span class="n">The Mark</span><span class="c">Upper East Side · near Glace · very dog-friendly</span></span><span class="soon-tag">on the list</span></li><li class="row idea"><span class="go"><b>&middot;</b><span class="n">Crosby Street Hotel</span><span class="c">SoHo · colorful · pet-friendly</span></span><span class="soon-tag">on the list</span></li><li class="sec">Maui</li>
           <li class="row" data-page="pitch-four-seasons-maui-wailea">
             <a class="go" href="pitch-maui.html"><b>02</b><span class="n">Four Seasons Maui</span><span class="c">Maui, Hawaiʻi</span></a>
             <button class="cp" type="button">copy link</button>
             <input class="lk" readonly aria-label="Direct link">
-          </li>
+          </li><li class="sec">Los Angeles</li>
           <li class="row" data-page="pitch-proper">
             <a class="go" href="pitch-proper.html"><b>03</b><span class="n">Santa Monica Proper</span><span class="c">Los Angeles</span></a>
             <button class="cp" type="button">copy link</button>

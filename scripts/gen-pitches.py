@@ -571,6 +571,12 @@ HUB_CSS = r"""
   .row .cp:hover { background:#2a211a; color:#f2ecdf; }
   .row .lk { display:none; grid-column:1/-1; width:100%; border:1px dashed rgba(60,45,30,.4); background:rgba(255,255,255,.4); font:12px/1.4 'Inter',sans-serif; padding:6px 8px; color:#2a211a; }
   .row.showlink .lk { display:block; }
+  .sec { font-family:'Nothing You Could Do',cursive; font-size:21px; color:#7a6850; padding:16px 0 2px; list-style:none; }
+  .row.idea .go { grid-template-columns:34px 1fr; row-gap:3px; } .row.idea .c { grid-column:2; }
+  .bd-page { overflow-y:auto !important; }
+  .bd-page .idx { max-height:none !important; overflow:visible !important; }
+  .row.idea { opacity:.78; } .row.idea .n { font-size:clamp(16px,1.8vw,20px); font-style:italic; }
+  .row.idea .soon-tag { font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#9a8660; border:1px dashed rgba(60,45,30,.35); border-radius:99px; padding:3px 10px; }
   .hnote { font-family:'Nothing You Could Do',cursive; font-size:18px; color:#7a6850; margin:18px 0 0; }
   .soon { padding-top:10px; } .soon .big { font-size:42px; color:#6b5a44; transform:rotate(-3deg); margin:6px 0 6px; } .soon p { max-width:34ch; line-height:1.7; font-size:14px; color:#6b5a44; }
   .ruled { margin-top:26px; } .ruled i { display:block; height:34px; border-bottom:1px solid rgba(60,45,30,.16); }
@@ -632,7 +638,19 @@ HUB_JS = r"""
 
 BINDERS = [
  dict(id='travel', no='01', title='Travel', sub='hotel & destination pitches', lea='#9a6b47', lea2='#6d4529', deb='rgba(38,20,8,.62)', debs='0 1px 0 rgba(255,228,196,.3), 0 -1px 1px rgba(0,0,0,.32)',
-      pitches=[('nomad', 'NoMad'), ('maui', 'Maui'), ('proper', 'Proper'), ('shutters', 'Shutters')]),
+      pitches=[('nomad', 'NoMad'), ('maui', 'Maui'), ('proper', 'Proper'), ('shutters', 'Shutters')],
+      sections=[
+       ('New York', ['nomad'], [
+        ('The New York EDITION', 'Madison Square Park · Family Suite with play tent'),
+        ('The Ritz-Carlton New York, Central Park', 'Central Park South · sister property'),
+        ('JW Marriott Essex House', 'Central Park South · Art Deco · pets welcome'),
+        ('The Plaza', 'Fifth Avenue · Eloise · pet program'),
+        ('The Mark', 'Upper East Side · near Glace · very dog-friendly'),
+        ('Crosby Street Hotel', 'SoHo · colorful · pet-friendly'),
+       ]),
+       ('Maui', ['maui'], []),
+       ('Los Angeles', ['proper', 'shutters'], []),
+      ]),
  dict(id='skincare', no='02', title='Skincare', sub='routines & rituals', lea='#d3b2a4', lea2='#b9917f', deb='rgba(88,52,40,.6)', debs='0 1px 0 rgba(255,255,255,.38), 0 -1px 1px rgba(60,30,20,.25)', pitches=[]),
  dict(id='homegoods', no='03', title='Homegoods', sub='rooms & rituals at home', lea='#8b9479', lea2='#667057', deb='rgba(25,32,18,.6)', debs='0 1px 0 rgba(255,255,255,.22), 0 -1px 1px rgba(10,16,6,.35)', pitches=[]),
  dict(id='fashion', no='04', title='Fashion', sub='wardrobe & style pitches', lea='#3d3a38', lea2='#252322', deb='rgba(0,0,0,.7)', debs='0 1px 0 rgba(255,255,255,.14), 0 -1px 1px rgba(0,0,0,.6)', pitches=[]),
@@ -660,15 +678,29 @@ def hub():
         if n:
             rows = ''
             tabs = ''
-            for k2, (sl, tab) in enumerate(b['pitches'], 1):
+            def prow(k2, sl):
                 h = by[sl]
-                rows += f'''
+                return f'''
           <li class="row" data-page="{PUBLIC.get(sl, 'pitch-' + sl)}">
             <a class="go" href="pitch-{sl}.html"><b>{k2:02d}</b><span class="n">{esc(h['short'])}</span><span class="c">{esc(h['city'])}</span></a>
             <button class="cp" type="button">copy link</button>
             <input class="lk" readonly aria-label="Direct link">
           </li>'''
-                tabs += f'<a class="bd-tab" href="pitch-{sl}.html" title="{esc(h["short"])}">{esc(tab)}</a>'
+            tabmap = dict(b['pitches'])
+            for sl, tab in b['pitches']:
+                tabs += f'<a class="bd-tab" href="pitch-{sl}.html" title="{esc(by[sl]["short"])}">{esc(tab)}</a>'
+            if b.get('sections'):
+                k2 = 0
+                for head, slugs, ideas in b['sections']:
+                    rows += f'<li class="sec">{esc(head)}</li>'
+                    for sl in slugs:
+                        k2 += 1
+                        rows += prow(k2, sl)
+                    for nm, note in ideas:
+                        rows += f'<li class="row idea"><span class="go"><b>&middot;</b><span class="n">{esc(nm)}</span><span class="c">{esc(note)}</span></span><span class="soon-tag">on the list</span></li>'
+            else:
+                for k2, (sl, tab) in enumerate(b['pitches'], 1):
+                    rows += prow(k2, sl)
             page = f'<ol class="idx">{rows}\n        </ol><p class="hnote">tap a tab, or any line, to open that pitch</p>'
         else:
             tabs = '<span class="bd-tab ghost">soon</span><span class="bd-tab ghost">soon</span>'
