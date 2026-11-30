@@ -26,6 +26,7 @@ const pages = [
   { file: 'site/pitches.html', export: 'PITCHES_HTML' },
   { file: 'site/pitch-nomad.html', export: 'PITCH_NOMAD_HTML' },
   { file: 'site/pitch-pendry.html', export: 'PITCH_PENDRY_HTML' },
+  { file: 'site/pitch-equinox.html', export: 'PITCH_EQUINOX_HTML' },
   { file: 'site/pitch-standard.html', export: 'PITCH_STANDARD_HTML' },
   { file: 'site/pitch-parkhyatt.html', export: 'PITCH_PARKHYATT_HTML' },
   { file: 'site/pitch-brooklyn.html', export: 'PITCH_BROOKLYN_HTML' },
