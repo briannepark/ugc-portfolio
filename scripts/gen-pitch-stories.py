@@ -153,27 +153,27 @@ STORY = {
 
 # ---- New York hotels beyond the NoMad: same itinerary, each hotel's own details ----
 import copy
-NYV = {'equinox', 'standard', 'parkhyatt'}
+NYV = {'pendry', 'standard', 'parkhyatt'}
 NYC = NYV | {'nomad'}
 for _k in NYV: TIMES[_k] = TIMES['nomad'][1:]
 
 _VX = {
- 'equinox': dict(
-  view='Hudson Yards and the Vessel',
-  perks='<ul class="perks"><li>Children of all ages are welcome, and kids 2 and under stay free in a cot.</li><li>Rollaway beds are $95 a night. Ask about cribs.</li><li>Adjoining rooms and babysitting are listed. Ask the concierge.</li><li>The Equinox Club, pools and terrace are 18+ only.</li></ul>',
-  dogs='Up to two pets, up to 25 lbs each, with a $250 per-room, non-refundable cleaning fee. Confirm the pet basket and the nearest spot for walks.',
-  dinner=[('Electric Lemon','here','Seasonal, ingredient-driven American dining from Stephen Starr, in the hotel. Confirm hours, reservations and whether baby is welcome; the club, pools and terrace are 18+.',True),
-          ('Room view at night','here','Floor-to-ceiling windows over Hudson Yards. Vessel-view and skyline rooms exist, so ask for a high floor.',True)],
-  bath='<ul class="perks"><li>Hydromassage showerhead and designer toiletries</li><li>Ask about a tub room when booking</li></ul>', bath_conf=True,
-  gym=('Equinox Club','<ul class="perks"><li>Complimentary hotel-guest access to the 60,000 sq ft Equinox Club, open 24 hours</li><li>Must be 18 years or older</li><li><b>Equipment</b><ul><li>Cardio and strength floors with floor-to-ceiling windows</li><li>Group fitness classes</li></ul></li><li><b>Recovery</b><ul><li>Indoor saltwater lap pool and outdoor rooftop pool</li><li>Hot and cold plunge pools</li></ul></li></ul>',True),
-  rest=('Spa by Equinox Hotels','here','Floor-to-ceiling views, a steam room, a sauna and a hot tub. Adults 18+ only, so this is mom\'s hour while baby naps with a sitter or partner. Confirm treatments, hours and age rules.',True),
-  breakfast='Equinox Hotel room service, delivered to the room. Confirm the menu, hours and whether they can do matcha.',
+ 'pendry': dict(
+  view='Hudson Yards and the High Line',
+  perks='<ul class="perks"><li>Complimentary cribs are available on request.</li><li>Rooms and suites in different sizes for different group sizes.</li><li>Accessible (ADA) rooms are available.</li><li>Children\'s meals are listed on travel sites. Confirm at the restaurant.</li></ul>',
+  dogs='Dogs up to 60 lbs, with a fee of $300 plus tax per stay per the hotel FAQ. Zou Zou\'s allows dogs in its outdoor seating, weather permitting. Confirm the fee and the nearest spot for walks.',
+  dinner=[('Zou Zou\'s','here','Eastern Mediterranean dining around a wood-fired hearth, in the hotel. Dogs are welcome in the outdoor seating, weather permitting. Confirm dinner hours, stroller space and the kids\' menu.',True),
+          ('Room view at night','here','Big windows over Hudson Yards and the High Line. Confirm which rooms have the best view.',True)],
+  bath='<ul class="perks"><li>Request a tub room when booking</li><li>Ask about the bath products</li></ul>', bath_conf=True,
+  gym=('Fitness center','<ul class="perks"><li>Technogym equipment and Peloton bikes</li><li>Theragun recovery tools</li><li>Confirm hours</li></ul>',True),
+  rest=('The High Line','walk','One minute from the hotel: a flat, elevated stroll while baby naps in the stroller. Dogs are not allowed on the High Line, so the pup rests at the hotel. Confirm hours.',True),
+  breakfast='Confirm in-room breakfast or room service options, hours and whether they can do matcha. The Black Fox lobby café is downstairs for coffee and pastries.',
   chelsea=('ride','walk'),
-  out=('One last look','bags zipped, one last look out the window, and checkout. I already want to come back.','Checkout is listed as 11 am to noon, so confirm. One last lobby and window moment.')),
+  out=('Checkout at noon','bags zipped, one last look out the window, and checkout at 12:00 pm. I already want to come back.','Checkout is at 12:00 pm. One last lobby and window moment.')),
  'standard': dict(
   view='the High Line and the Hudson',
   perks='<ul class="perks"><li>Each room sleeps two adults, except suites, so a suite is the baby-friendly pick.</li><li>Connecting rooms are not offered.</li><li>Babysitting is listed on request. Ask about cribs.</li><li>A $35 plus tax nightly facility fee covers the gym, Wi-Fi and daily bottled water.</li></ul>',
-  dogs='Pets are welcome. Fee and weight limits are not listed on the hotel FAQ, so confirm. The Standard Grill is pet friendly.',
+  dogs='Pets are welcome, with no pet fee and no size restrictions. The Standard Grill is pet friendly. Confirm pet beds and the nearest spot for walks.',
   dinner=[('The Standard Grill','here','The hotel\'s all-day restaurant: pet friendly, with vegan and vegetarian options. Le Bain and the rooftop are 21+. Confirm dinner hours and stroller space.',True),
           ('Room view at night','here','Big windows over the High Line and the Hudson. Confirm which rooms have the best view.',True)],
   bath='<ul class="perks"><li>Tubs in the Studio Suite, Deluxe Queen, Premium King, Empire and Liberty rooms</li><li>Request a tub when booking</li></ul>', bath_conf=False,
@@ -197,7 +197,7 @@ _VX = {
 }
 # stop keys that belong to the hotel (their photos live in the hotel's own folder, and some are skipped in the guide index)
 HOTEL_SKIP = {
- 'equinox': {'electric lemon', 'room view at night', 'equinox club', 'spa by equinox hotels'},
+ 'pendry': {'zou zou\'s', 'room view at night', 'the high line'},
  'standard': {'the standard grill', 'room view at night', 'hudson river park'},
  'parkhyatt': {'the living room', 'room view at night', 'spa nalai and saltwater pool'},
 }
@@ -237,7 +237,7 @@ def _nyc_variant(slug_k):
     ch[14][3] = [('In-room breakfast', 'here', X['breakfast'], True)]
     t, st, nt = X['out']
     ch[15][1] = t; ch[15][2] = st
-    ch[15][3] = [('Last look and checkout', 'here', nt, X['out'] is not None and slug_k == 'equinox')]
+    ch[15][3] = [('Last look and checkout', 'here', nt, False)]
     S['chapters'] = [tuple(c) for c in ch]
     return S
 
@@ -2131,7 +2131,7 @@ def render(h):
     _order = ['Hotel', 'Matcha', 'Food', 'Shops', 'Activities', 'Sample sale', 'Pop-ups', 'Winter lights']
     _g = {k: [] for k in _order}
     _skip = {'lobby and lounge','room view at dusk','bath time','family perks','dogs welcome','fitness center','nap and soak','spa and steam room','last look and checkout','in-room breakfast'}
-    _skip = _skip | {'equinox club', 'spa by equinox hotels', 'hudson river park', 'spa nalai and saltwater pool'}
+    _skip = _skip | {'the high line', 'hudson river park', 'spa nalai and saltwater pool', 'zou zou\'s'}
     for _s in allstops:
         if _s[0].lower() in _skip: continue
         _g[_cat(_s[0], _s[1])].append((_s[0], _s[1]))
