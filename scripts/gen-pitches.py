@@ -647,6 +647,8 @@ BINDERS = [
         ('The Plaza', 'Fifth Avenue · Eloise · pet program'),
         ('The Mark', 'Upper East Side · near Glace · very dog-friendly'),
         ('Crosby Street Hotel', 'SoHo · colorful · pet-friendly'),
+        ('Equinox Hotel Hudson Yards', 'Hudson Yards · modern · spa + fitness'),
+        ('Ace Hotel New York', 'NoMad · industrial-modern · dog-friendly'),
        ]),
        ('Maui', ['maui'], []),
        ('Los Angeles', ['proper', 'shutters'], []),
