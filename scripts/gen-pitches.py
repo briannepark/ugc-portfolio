@@ -641,12 +641,6 @@ BINDERS = [
       pitches=[('nomad', 'NoMad'), ('maui', 'Maui'), ('proper', 'Proper'), ('shutters', 'Shutters')],
       sections=[
        ('New York', ['nomad'], [
-        ('The New York EDITION', 'Madison Square Park · Family Suite with play tent'),
-        ('The Ritz-Carlton New York, Central Park', 'Central Park South · sister property'),
-        ('JW Marriott Essex House', 'Central Park South · Art Deco · pets welcome'),
-        ('The Plaza', 'Fifth Avenue · Eloise · pet program'),
-        ('The Mark', 'Upper East Side · near Glace · very dog-friendly'),
-        ('Crosby Street Hotel', 'SoHo · colorful · pet-friendly'),
         ('Equinox Hotel Hudson Yards', 'Hudson Yards · modern · spa + fitness'),
         ('The Standard, High Line', 'Meatpacking · modern · dog-friendly'),
         ('Park Hyatt New York', 'Midtown · modern luxury · pet-friendly'),
