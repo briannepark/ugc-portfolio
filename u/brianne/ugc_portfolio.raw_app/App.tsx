@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { HOME_HTML, GALLERY_HTML, CONTACT_HTML, PARTNERSHIPS_HTML, STRATEGY_HTML, TRAVEL_HTML, BRANDS_HTML, PITCHES_HTML, PITCH_NOMAD_HTML, PITCH_BROOKLYN_HTML, PITCH_MAUI_HTML, PITCH_PROPER_HTML, PITCH_SHUTTERS_HTML } from './pages.generated';
+import { HOME_HTML, GALLERY_HTML, CONTACT_HTML, PARTNERSHIPS_HTML, STRATEGY_HTML, TRAVEL_HTML, BRANDS_HTML, PITCHES_HTML, PITCH_NOMAD_HTML, PITCH_EQUINOX_HTML, PITCH_STANDARD_HTML, PITCH_PARKHYATT_HTML, PITCH_BROOKLYN_HTML, PITCH_MAUI_HTML, PITCH_PROPER_HTML, PITCH_SHUTTERS_HTML } from './pages.generated';
 import { backend } from './wmill';
 
 const PAGES = {
@@ -14,6 +14,9 @@ const PAGES = {
   // script in site/index.html), never linked from the public nav.
   pitches: PITCHES_HTML,
   'pitch-nomad': PITCH_NOMAD_HTML,
+  'pitch-equinox': PITCH_EQUINOX_HTML,
+  'pitch-standard': PITCH_STANDARD_HTML,
+  'pitch-parkhyatt': PITCH_PARKHYATT_HTML,
   'pitch-brooklyn': PITCH_BROOKLYN_HTML,
   'pitch-maui': PITCH_MAUI_HTML,
   'pitch-proper': PITCH_PROPER_HTML,

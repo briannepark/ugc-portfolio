@@ -151,6 +151,99 @@ STORY = {
   ]),
 }
 
+# ---- New York hotels beyond the NoMad: same itinerary, each hotel's own details ----
+import copy
+NYV = {'equinox', 'standard', 'parkhyatt'}
+NYC = NYV | {'nomad'}
+for _k in NYV: TIMES[_k] = TIMES['nomad'][1:]
+
+_VX = {
+ 'equinox': dict(
+  view='Hudson Yards and the Vessel',
+  perks='<ul class="perks"><li>Children of all ages are welcome, and kids 2 and under stay free in a cot.</li><li>Rollaway beds are $95 a night. Ask about cribs.</li><li>Adjoining rooms and babysitting are listed. Ask the concierge.</li><li>The Equinox Club, pools and terrace are 18+ only.</li></ul>',
+  dogs='Up to two pets, up to 25 lbs each, with a $250 per-room, non-refundable cleaning fee. Confirm the pet basket and the nearest spot for walks.',
+  dinner=[('Electric Lemon','here','Seasonal, ingredient-driven American dining from Stephen Starr, in the hotel. Confirm hours, reservations and whether baby is welcome; the club, pools and terrace are 18+.',True),
+          ('Room view at night','here','Floor-to-ceiling windows over Hudson Yards. Vessel-view and skyline rooms exist, so ask for a high floor.',True)],
+  bath='<ul class="perks"><li>Hydromassage showerhead and designer toiletries</li><li>Ask about a tub room when booking</li></ul>', bath_conf=True,
+  gym=('Equinox Club','<ul class="perks"><li>Complimentary hotel-guest access to the 60,000 sq ft Equinox Club, open 24 hours</li><li>Must be 18 years or older</li><li><b>Equipment</b><ul><li>Cardio and strength floors with floor-to-ceiling windows</li><li>Group fitness classes</li></ul></li><li><b>Recovery</b><ul><li>Indoor saltwater lap pool and outdoor rooftop pool</li><li>Hot and cold plunge pools</li></ul></li></ul>',True),
+  rest=('Spa by Equinox Hotels','here','Floor-to-ceiling views, a steam room, a sauna and a hot tub. Adults 18+ only, so this is mom\'s hour while baby naps with a sitter or partner. Confirm treatments, hours and age rules.',True),
+  breakfast='Equinox Hotel room service, delivered to the room. Confirm the menu, hours and whether they can do matcha.',
+  chelsea=('ride','walk'),
+  out=('One last look','bags zipped, one last look out the window, and checkout. I already want to come back.','Checkout is listed as 11 am to noon, so confirm. One last lobby and window moment.')),
+ 'standard': dict(
+  view='the High Line and the Hudson',
+  perks='<ul class="perks"><li>Each room sleeps two adults, except suites, so a suite is the baby-friendly pick.</li><li>Connecting rooms are not offered.</li><li>Babysitting is listed on request. Ask about cribs.</li><li>A $35 plus tax nightly facility fee covers the gym, Wi-Fi and daily bottled water.</li></ul>',
+  dogs='Pets are welcome. Fee and weight limits are not listed on the hotel FAQ, so confirm. The Standard Grill is pet friendly.',
+  dinner=[('The Standard Grill','here','The hotel\'s all-day restaurant: pet friendly, with vegan and vegetarian options. Le Bain and the rooftop are 21+. Confirm dinner hours and stroller space.',True),
+          ('Room view at night','here','Big windows over the High Line and the Hudson. Confirm which rooms have the best view.',True)],
+  bath='<ul class="perks"><li>Tubs in the Studio Suite, Deluxe Queen, Premium King, Empire and Liberty rooms</li><li>Request a tub when booking</li></ul>', bath_conf=False,
+  gym=('Fitness center','<ul class="perks"><li>Open daily, 24 hours</li><li>Included in the $35 plus tax nightly facility fee</li><li>Complimentary bike rentals are listed. Confirm.</li></ul>',True),
+  rest=('Hudson River Park','walk','Two minutes from the hotel: a flat waterfront stroll while baby naps in the stroller. Leashed dogs only; confirm rules and hours.',True),
+  breakfast='Room service runs 7 am to 11 pm Monday to Wednesday and 24 hours Thursday to Saturday. The Standard Grill serves breakfast from 7 to 11 am and is pet friendly. Confirm the menu and whether they can do matcha.',
+  chelsea=('walk','walk'),
+  out=('Checkout at noon','bags zipped, one last look out the window, and checkout at 12:00 pm. I already want to come back.','Checkout is at 12:00 pm. One last lobby and window moment.')),
+ 'parkhyatt': dict(
+  view='Central Park and Midtown',
+  perks='<ul class="perks"><li>Cribs and rollaway beds are available in limited quantities. Request them before arrival.</li><li>Connecting rooms and suites for families.</li><li>24-hour in-room dining.</li><li>A heated indoor saltwater pool, with kids under 18 supervised by an adult.</li></ul>',
+  dogs='Dogs up to 50 lbs, with a one-time $75 fee per stay. A dog bed, bowls, water and treats are provided, and there is a Dog-Friendly Menu (dial 6540 from the room phone).',
+  dinner=[('The Living Room','here','The hotel\'s signature dining venue, in the heart of the hotel. Confirm dinner hours and stroller space.',True),
+          ('Room view at night','here','Central Park and the Midtown skyline from higher floors. Confirm views by room.',True)],
+  bath='<ul class="perks"><li>Le Labo bath products and marble bathrooms</li><li>Request a tub when checking in</li></ul>', bath_conf=True,
+  gym=('Fitness center','<ul class="perks"><li>25th floor, open daily, 24 hours</li><li>Hotel guests only</li><li><b>Recovery</b><ul><li>Heated indoor saltwater pool</li><li>Whirlpool jacuzzi</li><li>Eucalyptus steam room</li></ul></li></ul>',False),
+  rest=('Spa Nalai and saltwater pool','here','Spa Nalai (KOS PARIS treatments), plus a heated indoor saltwater pool, whirlpool and eucalyptus steam room, complimentary for guests. Kids under 18 need an adult in the pool. Confirm hours and treatments.',True),
+  breakfast='24-hour in-room dining, delivered to the room. Confirm the menu, hours and whether they can do matcha.',
+  chelsea=('ride','ride'),
+  out=('Checkout at noon','bags zipped, one last look out the window, and checkout at 12:00 pm. I already want to come back.','Checkout is at 12:00 pm. One last lobby and window moment.')),
+}
+# stop keys that belong to the hotel (their photos live in the hotel's own folder, and some are skipped in the guide index)
+HOTEL_SKIP = {
+ 'equinox': {'electric lemon', 'room view at night', 'equinox club', 'spa by equinox hotels'},
+ 'standard': {'the standard grill', 'room view at night', 'hudson river park'},
+ 'parkhyatt': {'the living room', 'room view at night', 'spa nalai and saltwater pool'},
+}
+
+def _nyc_variant(slug_k):
+    X = _VX[slug_k]
+    S = copy.deepcopy(STORY['nomad']); S.pop('walk', None)
+    ch = [list(c) for c in S['chapters']]
+    def stops(i, new): ch[i][3] = new
+    # Day 1 settle in
+    stops(0, [('Family perks', 'here', X['perks'], True), ('Dogs welcome', 'here', X['dogs'], True)])
+    # Day 1 dinner
+    ch[1][2] = ch[1][2].replace('of Midtown', 'of ' + X['view'])
+    stops(1, X['dinner'])
+    # Day 1 bath time
+    stops(2, [('Bath time', 'here', X['bath'], X['bath_conf'])])
+    # Day 2 early morning gym
+    gname, gnote, gconf = X['gym']
+    stops(3, [(gname, 'here', gnote, gconf)])
+    # Day 2 morning: the park is a ride from these hotels
+    ms = []
+    for (n, t, note, c) in ch[4][3]:
+        if n.startswith('Cha Cha Matcha'): note = '1158 Broadway, in NoMad: a matcha to go before the park. Cash is not accepted. Confirm hours.'
+        ms.append((n, 'ride', note, c))
+    stops(4, ms)
+    # Day 2 rest hour
+    ch[7][3][0] = ('Nap and soak', 'here', 'The room at its calmest, afternoon light over ' + X['view'] + '. Ask for a high floor.', True)
+    ch[7][3][1] = X['rest']
+    # Day 3 Chelsea
+    ch[10][2] = ch[10][2].replace("I'll grab a matcha at Cha Cha Matcha (1158 Broadway) on the way out.", 'matcha in hand, naturally.')
+    cm_tag, gal_tag = X['chelsea']
+    cs = []
+    for (n, t, note, c) in ch[10][3]:
+        cs.append((n, cm_tag if n.startswith('Breakfast at Chelsea Market') else gal_tag, note, c))
+    stops(10, cs)
+    # Day 4
+    ch[14][3] = [('In-room breakfast', 'here', X['breakfast'], True)]
+    t, st, nt = X['out']
+    ch[15][1] = t; ch[15][2] = st
+    ch[15][3] = [('Last look and checkout', 'here', nt, X['out'] is not None and slug_k == 'equinox')]
+    S['chapters'] = [tuple(c) for c in ch]
+    return S
+
+for _k in NYV: STORY[_k] = _nyc_variant(_k)
+
+
 CSS = r"""
   :root { --bg:%%BG%%; --txt:%%TXT%%; --paper:%%PAPER%%; --ink:%%INK%%; --accent:%%ACCENT%%; --accent2:%%ACCENT2%%; --soft:%%SOFT%%;
           --head:%%HEAD%%; --body:%%BODY%%; --hand:'Nothing You Could Do',cursive; --pen:%%PEN%%;
@@ -1863,11 +1956,12 @@ def stroll_html(title):
 
 def render(h):
     S = STORY[h['slug']]; c = h['c']; slug_h = h['slug']
-    dark = slug_h == 'nomad'
+    mh = 'nomad' if slug_h in NYC else slug_h
+    dark = slug_h == 'nomad' or bool(h.get('dark'))
     css = (CSS.replace('%%BG%%', c['desk'] if dark else c['paper']).replace('%%TXT%%', '#f3ead6' if dark else c['ink'])
               .replace('%%PAPER%%', c['paper']).replace('%%INK%%', c['ink']).replace('%%ACCENT%%', c['accent'])
-              .replace('%%ACCENT2%%', c['accent2']).replace('%%SOFT%%', c['soft'] if not dark else '#1d2547')
-              .replace('%%HEAD%%', h['head']).replace('%%BODY%%', h['body']).replace('%%DESK%%', c['desk']).replace('%%PEN%%', '#efe5cc' if dark else '#1d2a4a').replace('%%RED%%', '#ff8a7a' if dark else '#b3362b').replace('%%PAPER_TEX%%', paper_tex(dark)).replace('%%MUTE%%', '#2b3048' if dark else '#d8d0bf').replace('%%PHC%%', 'rgba(240,234,214,.7)' if dark else 'rgba(28,34,51,.55)')).replace('%%LEATHER%%', gp.LEATHER) + gp.BINDER_CSS
+              .replace('%%ACCENT2%%', c['accent2']).replace('%%SOFT%%', c['soft'] if not dark else c.get('dsoft', '#1d2547'))
+              .replace('%%HEAD%%', h['head']).replace('%%BODY%%', h['body']).replace('%%DESK%%', c['desk']).replace('%%PEN%%', '#efe5cc' if dark else '#1d2a4a').replace('%%RED%%', '#ff8a7a' if dark else '#b3362b').replace('%%PAPER_TEX%%', paper_tex(dark)).replace('%%MUTE%%', c.get('dmute', '#2b3048') if dark else '#d8d0bf').replace('%%PHC%%', 'rgba(240,234,214,.7)' if dark else 'rgba(28,34,51,.55)')).replace('%%LEATHER%%', gp.LEATHER) + gp.BINDER_CSS
     clips = ['c1', 'c2', 'c3', 'c4']
     chapters = ''
     allstops = []
@@ -1880,7 +1974,7 @@ def render(h):
         chapters += f'''
   <section class="chapter walkintro" id="ch1" data-label="{esc(W['kick'])}">
     <div class="wrap">
-      <div class="num">{'<small>Check-in</small>' if slug_h == 'nomad' else ''}{tm(slug_h,0)}</div>
+      <div class="num">{'<small>Check-in</small>' if slug_h in NYC else ''}{tm(slug_h,0)}</div>
       <div class="ch-head">
         <div class="rise"><div class="kick">{esc(W['kick'])}</div><h2>{esc(W['title'])}</h2><svg class="dd under" viewBox="0 0 300 14"><use href="#d-under"/></svg></div>
         <div class="note rise"><div class="tape"></div>{esc(W['story'])}<svg class="dd pt" viewBox="0 0 140 70"><use href="#d-arrow"/></svg></div>
@@ -1906,8 +2000,8 @@ def render(h):
         for j, (name, tag, note, confirm) in enumerate(stops):
             key = slug(name); allstops.append((name, tag, note, confirm, key))
             label, cls = TAGS[tag]
-            if name.startswith('Bazaar Meat'): label = 'Ritz-Carlton - Floor 2'
-            if name == 'Fitness center': label = 'Ritz-Carlton - Level C2, adjacent to the spa'
+            if slug_h == 'nomad' and name.startswith('Bazaar Meat'): label = 'Ritz-Carlton - Floor 2'
+            if slug_h == 'nomad' and name == 'Fitness center': label = 'Ritz-Carlton - Level C2, adjacent to the spa'
             stamp = '<span class="stamp">confirm</span>' if confirm else ''
             rot = [-.7, .5, -.3, .8][(i + j) % 4]
             speed = [0.025, -0.02, 0.03, -0.025][(i + j) % 4]
@@ -1916,95 +2010,95 @@ def render(h):
             frames += f'''
         <figure class="cut reveal {clips[(i + j) % 4]} g{(i + j) % 4}{" nopic" if name in NOPIC else ""}" style="--r:{rot}deg" data-speed="{speed}">
           {'' if name in NOPIC else '<div class="tape"></div>'}
-          {'' if name in NOPIC else f'<div class="img"><span class="ph">{esc(name)}</span><img src="{CDN}{slug_h}/{key}.jpg" alt="{esc(name)}" loading="lazy" onerror="this.remove()"></div>'}
-          <figcaption class="cap"><span class="nm">{sv(name, WINTER_STOP.get(name, (None, None))[0])}</span><span class="row"><span class="tg {cls}">{label}</span>{stamp}</span><span class="nt"><svg class="dd up" viewBox="0 0 40 30"><use href="#d-up"/></svg>{sv(note, WINTER_STOP.get(name, (None, None))[1])}</span>{pin(h, name, key, tag)}</figcaption>{snaps(slug_h, key)}
+          {'' if name in NOPIC else f'<div class="img"><span class="ph">{esc(name)}</span><img src="{CDN}{slug_h if tag == 'here' else mh}/{key}.jpg" alt="{esc(name)}" loading="lazy" onerror="this.remove()"></div>'}
+          <figcaption class="cap"><span class="nm">{sv(name, WINTER_STOP.get(name, (None, None))[0])}</span><span class="row"><span class="tg {cls}">{label}</span>{stamp}</span><span class="nt"><svg class="dd up" viewBox="0 0 40 30"><use href="#d-up"/></svg>{sv(note, WINTER_STOP.get(name, (None, None))[1])}</span>{pin(h, name, key, tag)}</figcaption>{snaps(slug_h if tag == 'here' else mh, key)}
         </figure>'''
             if key == 'aura-reading-at-magic-jewelry':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + aura_scene(slug_h, cap)
+                frames = frames[:_before] + aura_scene(mh, cap)
             if key == 'kith-soho':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + kith_scene(slug_h, cap)
+                frames = frames[:_before] + kith_scene(mh, cap)
             if key == 'printemps-one-wall-street':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + printemps_scene(slug_h, cap)
+                frames = frames[:_before] + printemps_scene(mh, cap)
             if key in ('ippudo', 'lunch-at-ippudo'):
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + ippudo_scene(slug_h, cap)
+                frames = frames[:_before] + ippudo_scene(mh, cap)
             if slug_h == 'nomad' and key == 'bazaar-meat-by-jos-andr-s':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
                 frames = frames[:_before] + bazaar_scene(slug_h, cap)
-            if slug_h == 'nomad' and key == 'nobu-downtown-dinner':
+            if slug_h in NYC and key == 'nobu-downtown-dinner':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + nobu_scene(slug_h, cap)
-            if slug_h == 'nomad' and key == 'glace-upper-east-side':
+                frames = frames[:_before] + nobu_scene(mh, cap)
+            if slug_h in NYC and key == 'glace-upper-east-side':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + glace_scene(slug_h, cap)
+                frames = frames[:_before] + glace_scene(mh, cap)
             if key == 'rhythm-zero':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + rz_scene(slug_h, cap)
+                frames = frames[:_before] + rz_scene(mh, cap)
             if key == 'rok-matcha':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + rok_nyc_scene(slug_h, cap)
+                frames = frames[:_before] + rok_nyc_scene(mh, cap)
             if key == 'rok-matcha-koreatown':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + rok_scene(slug_h, cap)
+                frames = frames[:_before] + rok_scene(mh, cap)
             if key == '12-matcha':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + matcha12_scene(slug_h, cap)
+                frames = frames[:_before] + matcha12_scene(mh, cap)
             if key == 'mercer-labs':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + mercer_scene(slug_h, cap)
+                frames = frames[:_before] + mercer_scene(mh, cap)
             if key == 'gentle-monster-soho':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + gm_scene(slug_h, cap)
+                frames = frames[:_before] + gm_scene(mh, cap)
             if key == 'cj-hendry-flower-market':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + flower_scene(slug_h, cap)
-            if slug_h == 'nomad' and key == 'chelsea-gallery-streets':
+                frames = frames[:_before] + flower_scene(mh, cap)
+            if slug_h in NYC and key == 'chelsea-gallery-streets':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + chelsea_scene(slug_h, cap)
+                frames = frames[:_before] + chelsea_scene(mh, cap)
             if slug_h == 'nomad' and key == 'last-look-and-checkout':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
                 frames = frames[:_before] + checkout_scene(slug_h, cap)
-            if slug_h == 'nomad' and key == 'brooklyn-botanical-garden':
+            if slug_h in NYC and key == 'brooklyn-botanical-garden':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + bbg_scene(slug_h, cap)
+                frames = frames[:_before] + bbg_scene(mh, cap)
             if slug_h == 'nomad' and key == 'nap-and-soak':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
                 frames = frames[:_before] + nap_scene(slug_h, cap)
             if slug_h == 'nomad' and key == 'the-bed-and-the-quiet':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
                 frames = frames[:_before] + bed_scene(slug_h, cap)
-            if slug_h == 'nomad' and key == 'lightscape-at-brooklyn-botanic-garden':
+            if slug_h in NYC and key == 'lightscape-at-brooklyn-botanic-garden':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + light_scene(slug_h, cap)
-            if slug_h == 'nomad' and key == 'din-tai-fung':
+                frames = frames[:_before] + light_scene(mh, cap)
+            if slug_h in NYC and key == 'din-tai-fung':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + dtf_scene(slug_h, cap)
-            if slug_h == 'nomad' and key == 'brunch-at-eataly-flatiron':
+                frames = frames[:_before] + dtf_scene(mh, cap)
+            if slug_h in NYC and key == 'brunch-at-eataly-flatiron':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + eataly_scene(slug_h, cap)
-            if slug_h == 'nomad' and key == 'breakfast-at-chelsea-market':
+                frames = frames[:_before] + eataly_scene(mh, cap)
+            if slug_h in NYC and key == 'breakfast-at-chelsea-market':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + cm_scene(slug_h, cap)
+                frames = frames[:_before] + cm_scene(mh, cap)
             if slug_h == 'nomad' and key == 'fitness-center':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
                 frames = frames[:_before] + fit_scene(slug_h, cap)
             if slug_h == 'nomad' and key == 'bath-time':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
                 frames = frames[:_before] + bath_scene(slug_h, cap)
-            if slug_h == 'nomad' and key == 'madison-square-park-and-flatiron':
+            if slug_h in NYC and key == 'madison-square-park-and-flatiron':
                 cap = re.search(r'<figcaption.*?</figcaption>', frames[_before:], re.S).group(0)
-                frames = frames[:_before] + madison_scene(slug_h, cap)
-        if slug_h == 'nomad' and title.startswith('Breakfast in bed') and n > 1:
+                frames = frames[:_before] + madison_scene(mh, cap)
+        if slug_h in NYC and title.startswith('Breakfast in bed') and n > 1:
             collage_h = f'<div class="collage n1">{frames[:_split]}</div>' + stroll_html(title) + f'<div class="collage n{min(n-1,4)}">{frames[_split:]}</div>'
         else:
             collage_h = f'<div class="collage n{min(n,4)} {"rev" if i % 2 else ""}">{frames}</div>'
         k += 1
         chapters += f'''
-  <section class="chapter {LAYOUTS[(i + off) % 5]}" id="ch{i+1+off}" data-label="{esc(kick)}"{' data-s="w"' if slug_h == 'nomad' and kick in WINTER_ONLY else (' data-s="m"' if slug_h == 'nomad' and kick in WARM_ONLY else '')}>
-    {night_fx(i) if slug_h == 'nomad' and kick in NIGHT_KICKS else ''}
+  <section class="chapter {LAYOUTS[(i + off) % 5]}" id="ch{i+1+off}" data-label="{esc(kick)}"{' data-s="w"' if slug_h in NYC and kick in WINTER_ONLY else (' data-s="m"' if slug_h in NYC and kick in WARM_ONLY else '')}>
+    {night_fx(i) if slug_h in NYC and kick in NIGHT_KICKS else ''}
     <div class="wrap">
       <div class="num">{tm(slug_h,i+off)}</div>
       <div class="ch-head">
@@ -2013,7 +2107,7 @@ def render(h):
       </div>
       {stroll_html(title) if slug_h == 'nomad' and title.startswith(('Madison Square Park', 'Chelsea gallery')) else ''}
       {collage_h}
-      {pop_tables() if slug_h == 'nomad' and title == 'Petals and frames' else ''}
+      {pop_tables() if slug_h in NYC and title == 'Petals and frames' else ''}
       {stroll_html(title) if slug_h == 'nomad' and not title.startswith(('Madison Square Park', 'Chelsea gallery', 'Breakfast in bed')) else ''}
       <img class="cutout" src="{CDN}{slug_h}/ch{i+1+off}-cutout.png" alt="" onerror="this.remove()">
     </div>
@@ -2033,10 +2127,11 @@ def render(h):
         if has('gentle monster', 'kith', 'intelligence', 'marketplace', 'holoholo', 'kūlua', 'makawao town', 'shops at', 'paʻia town'): return 'Shops'
         if tag == 'here': return 'Hotel'
         return 'Activities'
-    _extra = [('Grand Central Holiday Train Show (no strollers in the gallery)', 'ride'), ('Dyker Heights Christmas lights (free, Brooklyn)', 'trip'), ('Matchaful, Flatiron', 'walk')] if slug_h == 'nomad' else []
+    _extra = [('Grand Central Holiday Train Show (no strollers in the gallery)', 'ride'), ('Dyker Heights Christmas lights (free, Brooklyn)', 'trip'), ('Matchaful, Flatiron', 'walk')] if slug_h == 'nomad' else ([('Grand Central Holiday Train Show (no strollers in the gallery)', 'ride'), ('Dyker Heights Christmas lights (free, Brooklyn)', 'trip')] if slug_h in NYC else [])
     _order = ['Hotel', 'Matcha', 'Food', 'Shops', 'Activities', 'Sample sale', 'Pop-ups', 'Winter lights']
     _g = {k: [] for k in _order}
     _skip = {'lobby and lounge','room view at dusk','bath time','family perks','dogs welcome','fitness center','nap and soak','spa and steam room','last look and checkout','in-room breakfast'}
+    _skip = _skip | {'equinox club', 'spa by equinox hotels', 'hudson river park', 'spa nalai and saltwater pool'}
     for _s in allstops:
         if _s[0].lower() in _skip: continue
         _g[_cat(_s[0], _s[1])].append((_s[0], _s[1]))
@@ -2044,7 +2139,7 @@ def render(h):
     lists_sec = f'''<section class="lists"><div class="rise"><div class="kick">Walkable from the hotel</div><h3>Out the door</h3><ul class="clean">{li(walk)}</ul></div><div class="rise"><div class="kick">Worth the ride</div><h3>A little farther</h3><ul class="clean">{li(far)}</ul></div></section>'''
     _nt = {'here': ('in the hotel', 'y'), 'walk': ('walkable', 'y'), 'ride': ('short ride', 'n'), 'trip': ('day trip', 'n')}
     def _gli(x, t):
-        a = ' data-s="m"' if x == "Brooklyn Botanical Garden" and slug_h == "nomad" else (' data-s="w"' if x.startswith(('Grand Central','Dyker')) else '')
+        a = ' data-s="m"' if x == "Brooklyn Botanical Garden" and slug_h in NYC else (' data-s="w"' if x.startswith(('Grand Central','Dyker')) else '')
         n, w = _nt.get(t, ('', 'n'))
         return f'<li{a}><span class="gn">{esc(x)}</span><span class="gw {w}">{n}</span></li>'
     ticker = '<div class="gcats">' + ''.join(f'<details class="gcat"{" data-s=\"w\"" if k == "Winter lights" else ""}><summary><h3>{k}<small>{len(v)}</small></h3></summary><ul>' + ''.join(_gli(x, t) for x, t in v) + '</ul></details>' for k, v in _g.items() if v) + '</div>'
@@ -2081,8 +2176,9 @@ def render(h):
         hlsec = (f'<section class="hl rise"><div class="kick">Highlights</div><h2>{esc(H["title"])}</h2><p class="lede">{esc(H["lede"])}</p>'
                  f'<div class="cards">{_card("For baby", H["baby"])}{_card("For the dog", H["dog"])}{_card("For mom", H["mom"])}</div>{care_h}'
                  f'<div class="kick2 cw">Close walks</div><div class="walks">{walks_h}</div><p class="wn">{esc(H["walknote"])}</p></section>')
-    intro_h = ('<section class="intro short rise"><h2>for moms&hellip;</h2><span class="tagpill">a guide to vacation with baby + puppy</span><p class="hand momnote">come on vacation with me and my babies. i&rsquo;m here to show moms what&rsquo;s possible: a moment of your own, zero guilt, even if that means getting your meal to-go bc baby is screaming in the restaurant. the whole family comes along, with a little something for everyone. it&rsquo;s all about balance &#10024;</p></section>' if slug_h == 'nomad' else f'<section class="intro rise"><div class="kick">The trip</div><p>{sv(S["intro"])}</p></section>')
-    lobby = ('''<section class="lobby rise"><div class="pad"><div class="sheet"><div class="lh">The Ritz-Carlton<small>NoMad</small></div><div class="msg">meet in the lobby at 4PM?</div></div><span class="pen"></span></div><div class="cap2">scroll for the guide &darr;</div></section>''' if slug_h == 'nomad' else '')
+    intro_h = ('<section class="intro short rise"><h2>for moms&hellip;</h2><span class="tagpill">a guide to vacation with baby + puppy</span><p class="hand momnote">come on vacation with me and my babies. i&rsquo;m here to show moms what&rsquo;s possible: a moment of your own, zero guilt, even if that means getting your meal to-go bc baby is screaming in the restaurant. the whole family comes along, with a little something for everyone. it&rsquo;s all about balance &#10024;</p></section>' if slug_h in NYC else f'<section class="intro rise"><div class="kick">The trip</div><p>{sv(S["intro"])}</p></section>')
+    _lb = h.get('lobby', ('The Ritz-Carlton', 'NoMad', '4PM'))
+    lobby = (f'''<section class="lobby rise"><div class="pad"><div class="sheet"><div class="lh">{esc(_lb[0])}<small>{esc(_lb[1])}</small></div><div class="msg">meet in the lobby at {_lb[2]}?</div></div><span class="pen"></span></div><div class="cap2">scroll for the guide &darr;</div></section>''' if slug_h in NYC else '')
     tabs_raw = ([('ch1', S['walk']['kick'])] if 'walk' in S else []) + [(f'ch{i+1+off}', c[0]) for i, c in enumerate(S['chapters'])]
     tabs_l = []
     for tid, kk in tabs_raw:
@@ -2096,15 +2192,15 @@ def render(h):
         _first = bool(_day) and _day not in _seen
         if _day: _seen.add(_day)
         _full = _m.group(2) if _m else _kk
-        rail_h += f'<a href="#{_tid}"{" data-s=\"w\"" if (slug_h == "nomad" and _kk in WINTER_ONLY) else (" data-s=\"m\"" if (slug_h == "nomad" and _kk in WARM_ONLY) else "")} class="{"day" if _first else ""}" data-t="{_tid}"><span class="s">{esc(_day) if _first else ""}</span><span class="f">{esc((_day + " · " if _day else "") + _full)}</span><i></i></a>'
+        rail_h += f'<a href="#{_tid}"{" data-s=\"w\"" if (slug_h in NYC and _kk in WINTER_ONLY) else (" data-s=\"m\"" if (slug_h in NYC and _kk in WARM_ONLY) else "")} class="{"day" if _first else ""}" data-t="{_tid}"><span class="s">{esc(_day) if _first else ""}</span><span class="f">{esc((_day + " · " if _day else "") + _full)}</span><i></i></a>'
     opener = f'''<section class="bopen" aria-label="Pitch binder"><div class="bstage live"><div class="bd-book" style="--lea:#9a6b47;--lea2:#6d4529;--deb:rgba(38,20,8,.62);--debs:0 1px 0 rgba(255,228,196,.3), 0 -1px 1px rgba(0,0,0,.32)">
       <div class="bd-page">
         <div class="bd-kick bk-kick">Travel &middot; Pitch {h['no']} &middot; {esc(h['city'])}</div>
         <img class="bk-logo" src="{CDN}{slug_h}/logo.png" alt="{esc(h['short'])} logo" onerror="this.remove()">
         <h1 class="bk-name">{esc(h['name'])}</h1>
-        {'' if slug_h == 'nomad' else f'<div class="bk-tag">{esc(h["tagline"])}</div><div class="bk-hand">&mdash; {esc(h["hand"])}</div>'}
+        {'' if slug_h in NYC else f'<div class="bk-tag">{esc(h["tagline"])}</div><div class="bk-hand">&mdash; {esc(h["hand"])}</div>'}
         <div class="bk-addr">{hotel_line}</div>
-        <figure class="bk-pol">{gp.CLIP}<span class="ph"><img src="{CDN}{slug_h}/{'walk-building' if slug_h == 'nomad' else 'walk-room'}.jpg" alt="" onerror="this.remove()"></span><figcaption>a pitch by Brianne</figcaption></figure>
+        <figure class="bk-pol">{gp.CLIP}<span class="ph"><img src="{CDN}{slug_h}/{'walk-building' if slug_h in NYC else 'walk-room'}.jpg" alt="" onerror="this.remove()"></span><figcaption>a pitch by Brianne</figcaption></figure>
         <a class="bk-cue" href="#{tabs_l[0][0] if tabs_l else 'ch1'}">scroll to open the itinerary &darr;</a>
       </div>
       <nav class="bd-tabs">{tabs_h}</nav>

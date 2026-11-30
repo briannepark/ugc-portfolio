@@ -131,3 +131,123 @@ Optional: `<hotel>/ch<N>-cutout.png` is a transparent PNG that floats beside cha
 - `shutters/rok-matcha-koreatown.jpg`: Rok Matcha, Koreatown
 - `shutters/gentle-monster-flagship-broadway.jpg`: Gentle Monster flagship, Broadway
 - `shutters/goodies-la.jpg`: Goodies LA
+
+## Equinox Hotel Hudson Yards  (`equinox`)
+
+- `equinox-hero.jpg` (full-bleed cover background)
+- `equinox/cover-1.jpg`, `cover-2.jpg`, `cover-3.jpg` (floating cover cut-outs)
+- `equinox/family-perks.jpg`: Family perks
+- `equinox/dogs-welcome.jpg`: Dogs welcome
+- `equinox/electric-lemon.jpg`: Electric Lemon
+- `equinox/room-view-at-night.jpg`: Room view at night
+- `equinox/bath-time.jpg`: Bath time
+- `equinox/equinox-club.jpg`: Equinox Club
+- `equinox/cha-cha-matcha-nomad.jpg`: Cha Cha Matcha, NoMad
+- `equinox/madison-square-park-and-flatiron.jpg`: Madison Square Park and Flatiron
+- `equinox/brunch-at-eataly-flatiron.jpg`: Brunch at Eataly Flatiron
+- `equinox/cj-hendry-flower-market.jpg`: CJ Hendry Flower Market
+- `equinox/gentle-monster-soho.jpg`: Gentle Monster, SoHo
+- `equinox/kith-soho.jpg`: Kith, SoHo
+- `equinox/lunch-at-balthazar.jpg`: Lunch at Balthazar
+- `equinox/12-matcha.jpg`: 12 Matcha
+- `equinox/rhythm-zero.jpg`: Rhythm Zero
+- `equinox/rok-matcha.jpg`: Rok Matcha
+- `equinox/nap-and-soak.jpg`: Nap and soak
+- `equinox/spa-by-equinox-hotels.jpg`: Spa by Equinox Hotels
+- `equinox/din-tai-fung.jpg`: Din Tai Fung
+- `equinox/saks-fifth-avenue-light-show.jpg`: Saks Fifth Avenue light show
+- `equinox/rockefeller-center-christmas-tree.jpg`: Rockefeller Center Christmas tree
+- `equinox/fao-schwarz-rockefeller-center.jpg`: FAO Schwarz, Rockefeller Center
+- `equinox/macy-s-santaland-and-fifth-ave-windows.jpg`: Macy's Santaland and Fifth Ave windows
+- `equinox/breakfast-at-chelsea-market.jpg`: Breakfast at Chelsea Market
+- `equinox/chelsea-gallery-streets.jpg`: Chelsea gallery streets
+- `equinox/brooklyn-botanical-garden.jpg`: Brooklyn Botanical Garden
+- `equinox/lunch-at-ippudo.jpg`: Lunch at Ippudo
+- `equinox/mercer-labs.jpg`: Mercer Labs
+- `equinox/printemps-one-wall-street.jpg`: Printemps, One Wall Street
+- `equinox/aura-reading-at-magic-jewelry.jpg`: Aura reading at Magic Jewelry
+- `equinox/nobu-downtown-dinner.jpg`: Nobu Downtown dinner
+- `equinox/glace-upper-east-side.jpg`: Glace, Upper East Side
+- `equinox/lightscape-at-brooklyn-botanic-garden.jpg`: Lightscape at Brooklyn Botanic Garden
+- `equinox/in-room-breakfast.jpg`: In-room breakfast
+- `equinox/last-look-and-checkout.jpg`: Last look and checkout
+
+## The Standard, High Line  (`standard`)
+
+- `standard-hero.jpg` (full-bleed cover background)
+- `standard/cover-1.jpg`, `cover-2.jpg`, `cover-3.jpg` (floating cover cut-outs)
+- `standard/family-perks.jpg`: Family perks
+- `standard/dogs-welcome.jpg`: Dogs welcome
+- `standard/the-standard-grill.jpg`: The Standard Grill
+- `standard/room-view-at-night.jpg`: Room view at night
+- `standard/bath-time.jpg`: Bath time
+- `standard/fitness-center.jpg`: Fitness center
+- `standard/cha-cha-matcha-nomad.jpg`: Cha Cha Matcha, NoMad
+- `standard/madison-square-park-and-flatiron.jpg`: Madison Square Park and Flatiron
+- `standard/brunch-at-eataly-flatiron.jpg`: Brunch at Eataly Flatiron
+- `standard/cj-hendry-flower-market.jpg`: CJ Hendry Flower Market
+- `standard/gentle-monster-soho.jpg`: Gentle Monster, SoHo
+- `standard/kith-soho.jpg`: Kith, SoHo
+- `standard/lunch-at-balthazar.jpg`: Lunch at Balthazar
+- `standard/12-matcha.jpg`: 12 Matcha
+- `standard/rhythm-zero.jpg`: Rhythm Zero
+- `standard/rok-matcha.jpg`: Rok Matcha
+- `standard/nap-and-soak.jpg`: Nap and soak
+- `standard/hudson-river-park.jpg`: Hudson River Park
+- `standard/din-tai-fung.jpg`: Din Tai Fung
+- `standard/saks-fifth-avenue-light-show.jpg`: Saks Fifth Avenue light show
+- `standard/rockefeller-center-christmas-tree.jpg`: Rockefeller Center Christmas tree
+- `standard/fao-schwarz-rockefeller-center.jpg`: FAO Schwarz, Rockefeller Center
+- `standard/macy-s-santaland-and-fifth-ave-windows.jpg`: Macy's Santaland and Fifth Ave windows
+- `standard/breakfast-at-chelsea-market.jpg`: Breakfast at Chelsea Market
+- `standard/chelsea-gallery-streets.jpg`: Chelsea gallery streets
+- `standard/brooklyn-botanical-garden.jpg`: Brooklyn Botanical Garden
+- `standard/lunch-at-ippudo.jpg`: Lunch at Ippudo
+- `standard/mercer-labs.jpg`: Mercer Labs
+- `standard/printemps-one-wall-street.jpg`: Printemps, One Wall Street
+- `standard/aura-reading-at-magic-jewelry.jpg`: Aura reading at Magic Jewelry
+- `standard/nobu-downtown-dinner.jpg`: Nobu Downtown dinner
+- `standard/glace-upper-east-side.jpg`: Glace, Upper East Side
+- `standard/lightscape-at-brooklyn-botanic-garden.jpg`: Lightscape at Brooklyn Botanic Garden
+- `standard/in-room-breakfast.jpg`: In-room breakfast
+- `standard/last-look-and-checkout.jpg`: Last look and checkout
+
+## Park Hyatt New York  (`parkhyatt`)
+
+- `parkhyatt-hero.jpg` (full-bleed cover background)
+- `parkhyatt/cover-1.jpg`, `cover-2.jpg`, `cover-3.jpg` (floating cover cut-outs)
+- `parkhyatt/family-perks.jpg`: Family perks
+- `parkhyatt/dogs-welcome.jpg`: Dogs welcome
+- `parkhyatt/the-living-room.jpg`: The Living Room
+- `parkhyatt/room-view-at-night.jpg`: Room view at night
+- `parkhyatt/bath-time.jpg`: Bath time
+- `parkhyatt/fitness-center.jpg`: Fitness center
+- `parkhyatt/cha-cha-matcha-nomad.jpg`: Cha Cha Matcha, NoMad
+- `parkhyatt/madison-square-park-and-flatiron.jpg`: Madison Square Park and Flatiron
+- `parkhyatt/brunch-at-eataly-flatiron.jpg`: Brunch at Eataly Flatiron
+- `parkhyatt/cj-hendry-flower-market.jpg`: CJ Hendry Flower Market
+- `parkhyatt/gentle-monster-soho.jpg`: Gentle Monster, SoHo
+- `parkhyatt/kith-soho.jpg`: Kith, SoHo
+- `parkhyatt/lunch-at-balthazar.jpg`: Lunch at Balthazar
+- `parkhyatt/12-matcha.jpg`: 12 Matcha
+- `parkhyatt/rhythm-zero.jpg`: Rhythm Zero
+- `parkhyatt/rok-matcha.jpg`: Rok Matcha
+- `parkhyatt/nap-and-soak.jpg`: Nap and soak
+- `parkhyatt/spa-nalai-and-saltwater-pool.jpg`: Spa Nalai and saltwater pool
+- `parkhyatt/din-tai-fung.jpg`: Din Tai Fung
+- `parkhyatt/saks-fifth-avenue-light-show.jpg`: Saks Fifth Avenue light show
+- `parkhyatt/rockefeller-center-christmas-tree.jpg`: Rockefeller Center Christmas tree
+- `parkhyatt/fao-schwarz-rockefeller-center.jpg`: FAO Schwarz, Rockefeller Center
+- `parkhyatt/macy-s-santaland-and-fifth-ave-windows.jpg`: Macy's Santaland and Fifth Ave windows
+- `parkhyatt/breakfast-at-chelsea-market.jpg`: Breakfast at Chelsea Market
+- `parkhyatt/chelsea-gallery-streets.jpg`: Chelsea gallery streets
+- `parkhyatt/brooklyn-botanical-garden.jpg`: Brooklyn Botanical Garden
+- `parkhyatt/lunch-at-ippudo.jpg`: Lunch at Ippudo
+- `parkhyatt/mercer-labs.jpg`: Mercer Labs
+- `parkhyatt/printemps-one-wall-street.jpg`: Printemps, One Wall Street
+- `parkhyatt/aura-reading-at-magic-jewelry.jpg`: Aura reading at Magic Jewelry
+- `parkhyatt/nobu-downtown-dinner.jpg`: Nobu Downtown dinner
+- `parkhyatt/glace-upper-east-side.jpg`: Glace, Upper East Side
+- `parkhyatt/lightscape-at-brooklyn-botanic-garden.jpg`: Lightscape at Brooklyn Botanic Garden
+- `parkhyatt/in-room-breakfast.jpg`: In-room breakfast
+- `parkhyatt/last-look-and-checkout.jpg`: Last look and checkout
