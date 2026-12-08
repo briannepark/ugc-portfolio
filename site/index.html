@@ -408,6 +408,15 @@
   @media (max-width: 560px) { .sides-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
 
   /* topics, mood board, loves masonry */
+
+  /* ---- Reach snapshot ---- */
+  .reach-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:30px; }
+  .reach-card { border:1px solid var(--line); border-radius:22px; padding:28px 26px 26px; background:var(--panel); }
+  .reach-num { font-family:var(--serif); font-size:clamp(44px,6vw,68px); line-height:1; color:var(--accent); letter-spacing:-.02em; }
+  .reach-label { font-family:var(--serif); font-size:21px; line-height:1.25; margin-top:12px; }
+  .reach-sub { font-size:14px; line-height:1.55; color:var(--muted); margin-top:8px; }
+  .reach-foot { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.06em; color:var(--muted); margin-top:22px; line-height:1.7; }
+  @media (max-width:760px) { .reach-grid { grid-template-columns:1fr; } }
   .topic-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:30px; }
   .topic { position:relative; display:block; aspect-ratio:4/5; border-radius:22px; overflow:hidden; background:linear-gradient(160deg,#EFE5D3,#D9BFA0); }
   .topic img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 70%; transition:transform .8s cubic-bezier(.22,1,.36,1); }
@@ -497,6 +506,31 @@
       <p>At home I'm a mom who is always quietly testing something: a gentler detergent, a dish soap without the harsh stuff, a skincare routine my sensitive skin can actually live with. I keep what works and tell you the truth about what doesn't.</p>
       <p>And somewhere in between I'm a creative, a plant person, and a proud Kanaka. All of it ends up in the work, which is why you'll find real routines and real rooms here, and nothing staged to look like more than it is.</p>
     </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section id="reach">
+    <div class="eyebrow">Where I am right now</div>
+    <h2>A small, growing audience,<br><em>and a lot of it sticks.</em></h2>
+    <div class="reach-grid">
+      <div class="reach-card">
+        <div class="reach-num">8.2%</div>
+        <div class="reach-label">Engagement rate</div>
+        <div class="reach-sub">Likes and saves as a share of views on my latest TikTok. The platform average, which also counts comments and shares, sits around 4%.</div>
+      </div>
+      <div class="reach-card">
+        <div class="reach-num">1.3%</div>
+        <div class="reach-label">Save rate</div>
+        <div class="reach-sub">Saves of my latest post, as a share of views. People keep it to come back to, not just scroll past.</div>
+      </div>
+      <div class="reach-card">
+        <div class="reach-num">19%</div>
+        <div class="reach-label">Saves for every like</div>
+        <div class="reach-sub">For every 100 likes, about 19 saves. Helpful, practical content gets kept, not just scrolled past.</div>
+      </div>
+    </div>
+    <div class="reach-foot">TikTok analytics, latest post, as of December 2026. Early numbers from a young account.</div>
   </section>
 </div>
 
